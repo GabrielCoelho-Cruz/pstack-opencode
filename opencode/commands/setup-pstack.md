@@ -1,0 +1,7 @@
+---
+description: Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
+---
+
+Use the `skill` tool to load the `setup-pstack` skill, then follow it. Treat this as the user typing `/setup-pstack` in Cursor.
+
+$ARGUMENTS
