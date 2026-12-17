@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Ketchup
 
-In OpenCode, read [the OpenCode adapter](../../docs/harness/opencode.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to OpenCode.
+In OpenCode, read [the OpenCode adapter](../../docs/harness/opencode.md) once per session before you follow this skill. Its path is `docs/harness/opencode.md` two folders above this skill's base directory, not inside it. It maps the Cursor names in pstack skills to OpenCode.
 
 Catch the user up on what changed in this chat since the last message they wrote before `/ketchup`, and help them understand each change, not only where it stands. Then lay out every call waiting on them so they can make it from your reply alone. Notifications and subagent results are not their messages. Assume the user remembers their last message and nothing after it.
 

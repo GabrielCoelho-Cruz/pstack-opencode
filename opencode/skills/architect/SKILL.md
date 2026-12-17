@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Architect
 
-In OpenCode, read [the OpenCode adapter](../../docs/harness/opencode.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to OpenCode.
+In OpenCode, read [the OpenCode adapter](../../docs/harness/opencode.md) once per session before you follow this skill. Its path is `docs/harness/opencode.md` two folders above this skill's base directory, not inside it. It maps the Cursor names in pstack skills to OpenCode.
 
 Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
 

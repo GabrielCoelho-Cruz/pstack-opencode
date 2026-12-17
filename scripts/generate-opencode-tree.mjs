@@ -67,6 +67,10 @@ const TERMS = [
   { key: "worktree-audit.sh", re: /worktree-audit\.sh/ },
   { key: "sidebar", re: /pinned and active chats|from the user or sidebar/ },
   { key: "Cmd+Shift+I", re: /Cmd\+Shift\+I/ },
+  { key: "`update_state`", re: /update_state/ },
+  { key: "SendToUser", re: /SendToUser/ },
+  { key: "A routine wake", re: /\[routine\]|webhook_event/ },
+  { key: "scheduled automation", re: /scheduled automation/ },
   { key: "/add-plugin", re: /\/add-plugin/ },
   { key: "Custom Modes", re: /Custom Mode/ },
 ];
@@ -170,6 +174,7 @@ function skillText(skill, text) {
   if (classes.get(skill).wrap) {
     const line =
       `In OpenCode, read [the OpenCode adapter](../../${ADAPTER}) once per session before you follow this skill. ` +
+      `Its path is \`${ADAPTER}\` two folders above this skill's base directory, not inside it. ` +
       "It maps the Cursor names in pstack skills to OpenCode.";
     out = out.replace(/^(# .*)\n+/m, `$1\n\n${line}\n\n`);
   }
@@ -208,6 +213,17 @@ function commandText(skill, description) {
     "",
   ].join("\n");
 }
+
+// Cursor's Custom Mode keeps /poteto-mode on every turn. In OpenCode that is a primary agent.
+const MODE_AGENT = [
+  "---",
+  "description: pstack's poteto-mode on every task, like Cursor's Custom Mode. Select it with Tab.",
+  "mode: primary",
+  "---",
+  "",
+  "You are in pstack's poteto-mode, the OpenCode form of Cursor's Custom Mode. Before you work on a new task, load the `poteto-mode` skill with the `skill` tool and follow it. The OpenCode adapter is `docs/harness/opencode.md` two folders above that skill's base directory. A casual question or a follow-up inside the current task does not need a new load. When the user says \"new task\", load it again and match a fresh playbook.",
+  "",
+].join("\n");
 
 function render() {
   const sources = [
@@ -249,6 +265,7 @@ function render() {
     files.set(place(path), entry);
   }
   files.set(ADAPTER, file(ADAPTER_SOURCE));
+  files.set("agents/poteto-mode.md", { bytes: Buffer.from(MODE_AGENT), executable: false });
   return files;
 }
 

@@ -11,6 +11,9 @@ Upstream: `cursor/plugins` at the commit in [`UPSTREAM`](./UPSTREAM) (pstack 0.1
 | 60 skills, such as `poteto-mode`, `arena`, `swarm`, `interrogate`, and 24 `principle-*` skills | 60 skills, loaded from `opencode/skills` through the `skills` array in `opencode.json` |
 | `/poteto-mode`, `/setup-pstack`, `/poteto-help`, and the other slash skills | 60 commands, `/poteto-mode` and so on. Each one loads the skill with the same name. |
 | `poteto-agent` and `comment-sicko` subagents | The same two agents, as `mode: subagent` |
+| `/poteto-mode` as a Custom Mode (Option+Enter, Use as Mode) | The `poteto-mode` primary agent. Select it with Tab. It loads the `poteto-mode` skill at each new task. |
+| `/loop` and scheduled Cursor Automations | OpenCode automations (`tools.automation.create` in Code Mode) |
+| `make-bot-ui` webhook routines | The page server sends each event to the session with `opencode api post /api/session/<id>/prompt` |
 | `~/.cursor/rules/pstack-models.mdc` | `~/.config/opencode/pstack-models.md`, loaded through `instructions` |
 | Cursor tool and field names in the skills | [`docs/harness/opencode.md`](./docs/harness/opencode.md), the adapter. Each skill that uses a Cursor name links to it. |
 
@@ -69,7 +72,8 @@ Your local copy picks up a sync with `git pull`. OpenCode reads the skills and c
 ## Differences from Cursor
 
 - OpenCode has no todo tool. Skills that open a todo list keep it in the reply.
-- Cursor Automations, Bugbot setup and Cursor cloud agents are not available. A step that needs one is skipped with a one-line note. `environment: "cloud"` workers run in git worktrees.
-- `pstack/automations/benny` is not installed. It is a set of Cursor Automations.
+- Bugbot setup and Cursor cloud agents are not available. A step that needs one is skipped with a one-line note. `environment: "cloud"` workers run in git worktrees.
+- Automations triggered by Slack or GitHub events run only when a connected MCP server sends that event. Otherwise the step is skipped with a one-line note.
+- `pstack/automations/benny` is not installed. It is a pack of Cursor Automations triggered by Slack messages, and it needs a Slack MCP server that sends events.
 - Transcripts come from `opencode session list` and `opencode session export`, not `~/.cursor/projects`.
 - Fable and Gemini 4 Neon seats run on another listed model or the parent model when your providers do not offer them. `/setup-pstack` tells you which.

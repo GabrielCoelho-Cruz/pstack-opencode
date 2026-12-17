@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Technical writing
 
-In OpenCode, read [the OpenCode adapter](../../docs/harness/opencode.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to OpenCode.
+In OpenCode, read [the OpenCode adapter](../../docs/harness/opencode.md) once per session before you follow this skill. Its path is `docs/harness/opencode.md` two folders above this skill's base directory, not inside it. It maps the Cursor names in pstack skills to OpenCode.
 
 Write so a tired engineer understands on the first read.
 
