@@ -41,13 +41,19 @@ To remove it, run `./install.sh --uninstall`.
 
 ## Update from upstream
 
+A GitHub Actions workflow, [`sync-upstream.yml`](./.github/workflows/sync-upstream.yml), checks `cursor/plugins` every 6 hours:
+
+- When upstream is unchanged, it does nothing.
+- When upstream changed and the generator passes, it commits the new `pstack/`, `opencode/` and `UPSTREAM` to `main`.
+- When the generator fails, it opens a PR named `chore: sync upstream pstack (<version>)` with the failure. This usually means a skill now uses a Cursor name that `docs/harness/opencode.md` has no row for. Add the row, run `node scripts/generate-opencode-tree.mjs`, and commit `opencode/` on that branch.
+
+To run it now, use **Actions > Sync upstream pstack > Run workflow**, or run the same steps locally:
+
 ```bash
-git clone https://github.com/cursor/plugins /tmp/cursor-plugins
-rsync -a --delete /tmp/cursor-plugins/pstack/ pstack/
-node scripts/generate-opencode-tree.mjs
+./scripts/sync-upstream.sh
 ```
 
-Record the new commit in `UPSTREAM`. The generator fails when a skill starts to use a Cursor name that the adapter has no row for. Add the row to `docs/harness/opencode.md`, then run it again. `node scripts/generate-opencode-tree.mjs --check` fails when `opencode/` is out of date.
+Your local copy picks up a sync with `git pull`. OpenCode reads the skills and commands from this folder, so no reinstall is needed. Run `./install.sh` again only when upstream adds a skill, so its command gets linked.
 
 ## Layout
 
@@ -56,6 +62,7 @@ Record the new commit in `UPSTREAM`. The generator fails when a skill starts to 
 | `pstack/` | Upstream pstack, unchanged |
 | `docs/harness/opencode.md` | The OpenCode adapter |
 | `scripts/generate-opencode-tree.mjs` | Builds `opencode/` from `pstack/` and the adapter |
+| `scripts/sync-upstream.sh` | Pulls the latest upstream `pstack/` and regenerates `opencode/` |
 | `opencode/` | Generated. Do not edit by hand. |
 | `install.sh` | Links the tree into `~/.config/opencode` |
 
